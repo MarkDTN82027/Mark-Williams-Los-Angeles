@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Williams, design leader</title>
+<meta name="claude:search" content="A personal portfolio website for a product design leader, targeted at a Head of Product Design role in fintech. It has a hero with headshot, large metric tiles, case study cards with quick skim summaries, an about section with leadership principles and an experience list, and a contact section. Warm beige and copper mid-century modern style, like a design director's resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e8d8ca,#1c1612);--card:light-dark(#f3e9e0,#28201a);--card2:light-dark(#dcc6b5,#33291f);
+--ink:light-dark(#1c1714,#f1e6dc);--mute:light-dark(#5e5049,#bfae9f);--cop:light-dark(#9c5630,#d98a5c);--line:light-dark(#cdb4a2,#4a3b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.me{display:flex;align-items:center;gap:12px;text-decoration:none}
+.me img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.me b{display:block;font-weight:600;font-size:15px;line-height:1.2}.me span{font-size:13px;color:var(--mute)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:10px 14px;border-radius:999px}
+.links a:hover{background:var(--card)}
+@media(max-width:640px){.links a:not(:last-child){display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding-block:32px 20px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pitch{position:relative;overflow:hidden;background:var(--card);border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:center}
+.pitch svg{position:absolute;right:-40px;top:-40px;width:300px;height:300px;pointer-events:none}
+.pitch h1{font-size:clamp(34px,4.6vw,54px);max-width:14ch;position:relative}
+.pitch p{font-size:17px;max-width:56ch;color:var(--mute);margin:22px 0 28px;position:relative}
+.pitch p strong{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.links a:focus-visible,button:focus-visible{outline:3px solid var(--cop);outline-offset:3px}
+.photo{border-radius:28px;overflow:hidden;background:var(--card2);min-height:360px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+.tags span{font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:20px 8px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--card);border-radius:22px;padding:26px}
+.stat .big{font-size:clamp(32px,3.4vw,44px);white-space:nowrap}
+.stat .big i{font-style:normal;color:var(--cop);font-size:.7em;margin:0 .15em}
+.stat p{margin:10px 0 0;color:var(--mute);font-size:15px}
+section{padding-block:clamp(48px,7vw,88px) 0}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:28px}
+.work{display:grid;gap:20px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border-radius:26px;overflow:hidden}
+.case:nth-child(even) .art{order:2}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .art{order:0}}
+.art{background:var(--card2);display:flex;align-items:center;justify-content:center;padding:32px;min-height:260px;position:relative;overflow:hidden}
+.art .big{font-size:clamp(44px,6vw,76px);color:var(--ink);position:relative;text-align:center}
+.art small{display:block;font:500 15px Inter,sans-serif;color:var(--mute);margin-top:8px}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.copy{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.meta{font-size:14px;color:var(--mute);margin-bottom:12px}.meta b{color:var(--ink);font-weight:600}
+.copy h3{font-size:clamp(26px,2.8vw,34px);margin-bottom:14px}
+.copy p{color:var(--mute);margin:0 0 22px;max-width:48ch}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.more{font-size:15px;color:var(--mute)}
+dialog{border:0;border-radius:28px;padding:0;max-width:min(980px,calc(100vw - 32px));width:100%;background:var(--card);color:var(--ink);max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgb(20 14 10/.55)}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:clamp(24px,4vw,44px)}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}}
+.sk h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.sk dl{margin:22px 0;display:grid;gap:14px}.sk dt{font-size:13px;color:var(--mute)}.sk dd{margin:0;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.nums .big{font-size:28px}.nums p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.box{background:var(--bg);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.box h4{margin:0 0 6px;font-size:13px;color:var(--cop);font-weight:600}.box p{margin:0;font-size:15px}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.lead{font-family:Jost,Futura,sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:0 0 20px}
+.brief{border-top:1px solid var(--line);padding:18px 0}
+.brief b{font-family:Jost,Futura,sans-serif;font-weight:500;font-size:20px;display:block;margin-bottom:4px}
+.brief p{margin:0;color:var(--mute)}
+.exp{list-style:none;margin:0;padding:0}
+.exp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.exp li span{color:var(--mute);font-size:14px}.exp li em{font-style:normal;color:var(--mute);font-size:14px;grid-column:1}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.princ{grid-template-columns:minmax(0,1fr)}}
+.pr{background:var(--card);border-radius:22px;padding:26px}
+.pr h3{font-size:22px;margin-bottom:10px}.pr p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.pr .proof{color:var(--ink);font-weight:500;margin:0}
+.ai{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:820px){.ai{grid-template-columns:minmax(0,1fr)}}
+.ai h2{font-size:clamp(28px,3.4vw,42px)}.ai ul{margin:0;padding-left:20px;display:grid;gap:12px}.ai p{opacity:.8}
+.contact{text-align:center;padding-bottom:72px}
+.contact h2{font-size:clamp(32px,4.4vw,54px);max-width:18ch;margin:0 auto 18px}
+.contact p{color:var(--mute);margin:0 auto 26px;max-width:52ch}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="me" href="#top"><img src="mark.jpg" alt=""><div><b>Mark Williams</b><span id="navrole"></span></div></a>
+<div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#ai">AI</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<main id="top" class="wrap">
+<div class="hero">
+<div class="pitch">
+<svg viewBox="0 0 300 300" aria-hidden="true"><rect x="150" y="70" width="110" height="110" fill="currentColor" opacity=".05"/><rect x="200" y="140" width="80" height="80" fill="currentColor" opacity=".06"/><path d="M60 0 A200 200 0 0 0 260 200" fill="none" stroke="var(--cop)" stroke-width="2"/><circle cx="168" cy="148" r="6" fill="var(--cop)"/><line x1="230" y1="0" x2="230" y2="300" stroke="var(--cop)" stroke-width="1.5"/></svg>
+<h1 id="headline"></h1>
+<p id="intro"></p>
+<div class="btns"><a class="btn solid" href="#contact">Get in touch</a><a class="btn" href="#work">See the work</a></div>
+</div>
+<div class="photo"><img src="mark.jpg" alt="Mark Williams"></div>
+</div>
+<div class="tags" id="tags"></div>
+<div class="stats" id="stats"></div>
+
+<section id="work" class="sec"><h2>Work</h2><div class="work" id="cases"></div></section>
+
+<section id="about" class="sec">
+<h2>About</h2>
+<div class="about">
+<div>
+<p class="lead">Most briefs ask for a better screen. The job is building what still pays off two years later: the system, the team, and the trust.</p>
+<div id="briefs"></div>
+</div>
+<div><ul class="exp" id="exp"></ul>
+<p class="more" style="margin-top:18px">ArtCenter College of Design · UCLA Extension · Nielsen Norman Group UX · Caltech AI &amp; Machine Learning (2024)</p></div>
+</div>
+</section>
+
+<section class="sec"><h2>How I lead</h2><div class="princ" id="princ"></div></section>
+
+<section id="ai" class="sec"><div class="ai">
+<div><h2>Designing with AI, not just for it</h2><p>At AEG Presents I lead the AI Ambassador Program across UX and Product, and my team uses agents to go from idea to working prototype.</p></div>
+<ul><li>Built AI agents that generate HTML prototypes and developer-ready handoff files, and support pull requests</li><li>Partnered with Engineering on Metarepo and BMAD workflow automation</li><li>Designed for AI, ML and human-in-the-loop lending decisions at Ocrolus</li><li>Daily tools: Figma Make, Claude Code, Claude Design, ChatGPT, Copilot</li></ul>
+</div></section>
+
+<section id="contact" class="sec contact">
+<h2 id="cta"></h2>
+<p>Based in Los Angeles. Open to Head of Design and Director roles in fintech and consumer products.</p>
+<div class="btns"><a class="btn solid" href="https://www.linkedin.com/in/mark-williams-productdesigndirector/">Connect on LinkedIn</a><a class="btn" href="mailto:markwilliamsdigital@gmail.com">markwilliamsdigital@gmail.com</a></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Mark Williams</div></footer>
+
+<dialog id="dlg"><button class="x" id="close" aria-label="Close">×</button><div id="dlgbody"></div></dialog>
+
+<script>
+{
+/* ROLE CONFIG: swap this block for each target role */
+const ROLE={
+  navrole:'Head of Product Design',
+  headline:'I design money products people trust.',
+  intro:"I'm <strong>Mark Williams</strong>, a product design leader with 15+ years in <strong>fintech and consumer mobile</strong>. I've built teams from 7 to 50 at <strong>Ally Bank</strong>, <strong>TradeStation</strong> and <strong>Ocrolus</strong>, and today I lead enterprise UX and AI-assisted design at <strong>AEG Presents</strong>.",
+  tags:['Product design leadership','Fintech & consumer credit','Mobile-first','Design systems','Research & testing','AI-enabled design'],
+  cta:"Let's build the next credit system for working people.",
+  order:['ally','trade','ocrolus']
+};
+const STATS=[
+  {n:'14:33<i>→</i>8:00',t:'minutes to open a TradeStation account, with 33% more new accounts'},
+  {n:'+63%',t:'credit card application conversion at Ally Bank, $700K in 3 months'},
+  {n:'11M',t:'banking, card and lending customers served by my design org at Ally'},
+  {n:'7<i>→</i>50',t:'designers in the teams I have built, coached and promoted'}
+];
+const CASES={
+ ally:{co:'Ally Bank',role:'Sr. Director, Digital Design & UX Strategy',title:'Getting more people approved for credit',hook:'Card applicants were dropping out mid-form. Testing every field, and fixing the patterns underneath, turned the form into a growth engine.',art:'+63%',artsub:'card application conversion',read:'7 min',
+  team:'50-person web and mobile design org',ctx:'Ally served 11M banking, investing, credit card and lending customers across web, iOS and Android.',prob:'Credit card applications lost people mid-form, and inconsistent mobile patterns eroded trust across products.',did:'Ran form testing and usability research on the application. Standardized iOS, Android and responsive patterns, and stood up accessibility and design systems teams.',imp:'Conversion rose 63%, adding $700K in three months. Customer satisfaction rose 35% and NPS by six points.',nums:[['+63%','conversion'],['$700K','in 3 months'],['+6','NPS points']]},
+ trade:{co:'TradeStation',role:'Director of UX Design',title:'Cutting account opening nearly in half',hook:'A 14-minute application was costing new customers. Moderated testing showed where it broke, and a redesigned mobile experience kept them trading.',art:'14:33 → 8:00',artsub:'application time',read:'8 min',
+  team:'7 designers and content specialists',ctx:'A trading platform holding $12B in customer assets, competing for active traders on mobile.',prob:'Account opening took more than 14 minutes, and the mobile trading UI did not match how customers actually traded.',did:'Simplified the flow end to end through moderated testing, redesigned mobile around customer pain points, and built the design system structure, standards and component library.',imp:'Application time fell to 8:00, new accounts rose 33%, trading activity rose 14% ($1.3M), and design system adoption grew 35% with 7% fewer defects.',nums:[['+33%','new accounts'],['$1.3M','new revenue'],['−7%','defects']]},
+ ocrolus:{co:'Ocrolus',role:'Director of Design',title:'Making AI lending decisions understandable',hook:'Machine learning read the documents. People still had to trust the result. I led design for the products in between.',art:'+48%',artsub:'mobile trial sign-ups',read:'6 min',
+  team:'7 senior designers and researchers, plus a 22-person Center of Excellence',ctx:'Ocrolus automates financial document analysis for lenders with AI, machine learning and human-in-the-loop review.',prob:'Complex automation had to feel clear and fast enough to speed up loan approvals, while the design practice scaled.',did:'Simplified document automation workflows, redesigned mobile sign-up with A/B testing, rolled out Figma and a design system, and built a 22-designer Center of Excellence in India.',imp:'Trial sign-ups rose 48%, prototyping efficiency rose 75%, and in-house launch work saved $150K and three months.',nums:[['+48%','trial sign-ups'],['$150K','agency savings'],['−3 mo','to launch']]}
+};
+const BRIEFS=[
+ ['Ally Bank','The brief was a better card application. I built a 50-person design org with systems and accessibility teams, and conversion rose 63%.'],
+ ['TradeStation','The brief was a mobile redesign. I built the research practice and design system that made every later release faster, with 7% fewer defects.'],
+ ['AEG Presents','The brief was enterprise UX for 40+ festivals. I built an AI-assisted workflow where agents produce prototypes and developer-ready handoff.']
+];
+const EXP=[['AEG Presents','Director of UX Enterprise','2025–now'],['TradeStation','Director of UX Design','2022–2024'],['Ocrolus','Director of Design','2021–2022'],['ConsumerTrack / GoBankingRates','Sr. Product Design Director','2019–2020'],['Ally Bank','Sr. Director, Digital Design & UX Strategy','2011–2017'],['TradeKing Group','Executive Creative & UX Director','2011–2016']];
+const PRINC=[
+ ['Evidence over opinion','Research and testing settle debates faster than any deck.','Moderated testing cut TradeStation sign-up from 14:33 to 8:00.'],
+ ['Systems before screens','A shared system makes the next release almost free.','TradeStation system adoption +35%, defects −7%.'],
+ ['Grow the people, not just the product','Designers should own their work end to end, and get promoted for it.','Measured design proficiency at Ocrolus improved 90%.']
+];
+const $=id=>document.getElementById(id);
+$('navrole').textContent=ROLE.navrole;$('headline').textContent=ROLE.headline;$('intro').innerHTML=ROLE.intro;$('cta').textContent=ROLE.cta;
+$('tags').innerHTML=ROLE.tags.map(t=>`<span>${t}</span>`).join('');
+$('stats').innerHTML=STATS.map(s=>`<div class="stat"><div class="big">${s.n}</div><p>${s.t}</p></div>`).join('');
+const deco=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 60 A180 180 0 0 1 160 -60" fill="none" stroke="var(--cop)" stroke-width="2"/><circle cx="62" cy="18" r="6" fill="var(--cop)"/><rect x="300" y="170" width="90" height="90" fill="currentColor" opacity=".06"/><line x1="330" y1="0" x2="330" y2="300" stroke="var(--cop)" stroke-width="1.5"/><circle cx="330" cy="230" r="6" fill="var(--cop)"/></svg>`;
+$('cases').innerHTML=ROLE.order.map(k=>{const c=CASES[k];return `<article class="case"><div class="art">${deco}<div class="big">${c.art}<small>${c.artsub}</small></div></div><div class="copy"><div class="meta"><b>${c.co}</b> · ${c.role}</div><h3>${c.title}</h3><p>${c.hook}</p><div class="row"><button class="btn solid" data-k="${k}">Skim it</button><span class="more">Full case study, ${c.read} read</span></div></div></article>`}).join('');
+$('briefs').innerHTML=BRIEFS.map(b=>`<div class="brief"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('');
+$('exp').innerHTML=EXP.map(e=>`<li><strong>${e[0]}</strong><span>${e[2]}</span><em>${e[1]}</em></li>`).join('');
+$('princ').innerHTML=PRINC.map(p=>`<div class="pr"><h3>${p[0]}</h3><p>${p[1]}</p><p class="proof">${p[2]}</p></div>`).join('');
+const dlg=$('dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const c=CASES[b.dataset.k];
+ $('dlgbody').innerHTML=`<div class="sk"><div><div class="meta"><b>${c.co}</b></div><h3>${c.title}</h3><p class="more">${c.hook}</p><dl><div><dt>Role</dt><dd>${c.role}</dd></div><div><dt>Team</dt><dd>${c.team}</dd></div></dl><div class="nums">${c.nums.map(n=>`<div><div class="big">${n[0]}</div><p>${n[1]}</p></div>`).join('')}</div></div><div>${[['Context',c.ctx],['Problem',c.prob],['What I did',c.did],['Impact',c.imp]].map(x=>`<div class="box"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></div>`;
+ dlg.showModal();});
+$('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
