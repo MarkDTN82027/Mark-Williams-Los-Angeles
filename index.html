@@ -171,6 +171,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 {
 /* ROLE CONFIG: swap this block for each target role */
 const ROLE={
+  company:'Tilt',
   navrole:'Head of Product Design',
   headline:'I design products people trust.',
   intro:"I'm <strong>Mark Williams</strong>, a product design leader with 15+ years in <strong>fintech and consumer mobile</strong>. I've built teams from 7 to 50 at <strong>Ally Bank</strong>, <strong>TradeStation</strong> and <strong>Ocrolus</strong>, and today I lead enterprise UX and AI-assisted design at <strong>AEG Presents</strong>, the global leader in live music festivals such as Coachella and Stagecoach.",
@@ -179,8 +180,8 @@ const ROLE={
   order:['stage','ally','trade','ocrolus'],
   /* "What I can do for you": rewrite from each job description */
   canDo:{
-    title:'What I can do for you',
-    sub:"Built from what Tilt is hiring its Head of Product Design to do. Here's the proof I've done each one before.",
+    title:'What I can do for {company}',
+    sub:"Built from what {company} is hiring its Head of Product Design to do. Here's the proof I've done each one before.",
     items:[
       {need:'Set the design vision and raise the craft bar',does:'One clear quality standard across every product pod, so customers feel the same trust in every flow.',proof:'At Ally Bank I standardized iOS, Android and web patterns for 11M customers. Satisfaction rose 35% and NPS 6 points.'},
       {need:'Hire, mentor and grow the team',does:'Grow designers into owners who lead their pods and make decisions with Product and Engineering.',proof:'I built teams from 7 to 50 at Ally Bank, and a 22-designer Center of Excellence at Ocrolus.'},
@@ -226,7 +227,7 @@ const deco=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria
 $('cases').innerHTML=ROLE.order.map(k=>{const c=CASES[k];return `<article class="case"><div class="art">${deco}<div class="big">${c.art}<small>${c.artsub}</small></div></div><div class="copy"><div class="meta"><b>${c.co}</b> · ${c.role}</div><h3>${c.title}</h3><p>${c.hook}</p><div class="row"><button class="btn solid" data-k="${k}">Skim it</button></div></div></article>`}).join('');
 $('briefs').innerHTML=BRIEFS.map(b=>`<div class="brief"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('');
 $('exp').innerHTML=EXP.map(e=>`<li><strong>${e[0]}</strong><span>${e[2]}</span><em>${e[1]}</em></li>`).join('');
-$('canTitle').textContent=ROLE.canDo.title;$('canSub').textContent=ROLE.canDo.sub;
+$('canTitle').textContent=ROLE.canDo.title.replaceAll('{company}',ROLE.company);$('canSub').textContent=ROLE.canDo.sub.replaceAll('{company}',ROLE.company);
 $('can').innerHTML=ROLE.canDo.items.map((c,i)=>`<div class="cd"><div class="no">${String(i+1).padStart(2,'0')}</div><h3>${c.need}</h3><p>${c.does}</p><div class="pf"><b>Here's the proof</b><span>${c.proof}</span></div></div>`).join('');
 $('princ').innerHTML=PRINC.map(p=>`<div class="pr"><h3>${p[0]}</h3><p>${p[1]}</p><p class="proof">${p[2]}</p></div>`).join('');
 const dlg=$('dlg');
