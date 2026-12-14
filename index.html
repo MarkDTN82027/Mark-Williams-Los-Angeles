@@ -88,6 +88,17 @@ dialog::backdrop{background:rgb(20 14 10/.55)}
 .exp{list-style:none;margin:0;padding:0}
 .exp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .exp li span{color:var(--mute);font-size:14px}.exp li em{font-style:normal;color:var(--mute);font-size:14px;grid-column:1}
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.can{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.can{grid-template-columns:minmax(0,1fr)}}
+.cd{background:var(--card);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.cd .no{font:600 13px Inter,sans-serif;letter-spacing:.14em;color:var(--cop);margin-bottom:14px}
+.cd h3{font-size:22px;margin-bottom:10px}
+.cd>p{color:var(--mute);margin:0 0 20px}
+.cd .pf{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.cd .pf b{display:block;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cop);margin-bottom:6px}
+.cd .pf span{font-size:15px;color:var(--ink)}
+.sec .lede{color:var(--mute);margin:-14px 0 28px;max-width:60ch;font-size:17px}
 .princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:820px){.princ{grid-template-columns:minmax(0,1fr)}}
 .pr{background:var(--card);border-radius:22px;padding:26px}
@@ -122,6 +133,8 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
 </div>
 <div class="tags" id="tags"></div>
 <div class="stats" id="stats"></div>
+
+<section id="cando" class="sec"><h2 id="canTitle"></h2><p class="lede" id="canSub"></p><div class="can" id="can"></div></section>
 
 <section id="work" class="sec"><h2>Work</h2><div class="work" id="cases"></div></section>
 
@@ -163,7 +176,20 @@ const ROLE={
   intro:"I'm <strong>Mark Williams</strong>, a product design leader with 15+ years in <strong>fintech and consumer mobile</strong>. I've built teams from 7 to 50 at <strong>Ally Bank</strong>, <strong>TradeStation</strong> and <strong>Ocrolus</strong>, and today I lead enterprise UX and AI-assisted design at <strong>AEG Presents</strong>, the global leader in live music festivals such as Coachella and Stagecoach.",
   tags:['Product design leadership','Fintech, Finserve & Entertainment','Design systems','Research & testing','AI-enabled design'],
   cta:"Let's design what your customers come back to, and grow the next generation of design leaders.",
-  order:['stage','ally','trade','ocrolus']
+  order:['stage','ally','trade','ocrolus'],
+  /* "What I can do for you": rewrite from each job description */
+  canDo:{
+    title:'What I can do for you',
+    sub:"Built from what Tilt is hiring its Head of Product Design to do. Here's the proof I've done each one before.",
+    items:[
+      {need:'Set the design vision and raise the craft bar',does:'One clear quality standard across every product pod, so customers feel the same trust in every flow.',proof:'At Ally Bank I standardized iOS, Android and web patterns for 11M customers. Satisfaction rose 35% and NPS 6 points.'},
+      {need:'Hire, mentor and grow the team',does:'Grow designers into owners who lead their pods and make decisions with Product and Engineering.',proof:'I built teams from 7 to 50 at Ally Bank, and a 22-designer Center of Excellence at Ocrolus.'},
+      {need:'Bring design into problem definition and roadmaps',does:'Get design in the room before the roadmap is set, tied to the business outcomes that matter.',proof:'I led product and UX design for The Stage at AEG Presents. It added $15M in revenue across four festivals.'},
+      {need:'Build the research practice',does:'Make research a weekly habit that shapes decisions, not a checkpoint at the end.',proof:'Moderated testing at TradeStation cut account opening from 14:33 to 8:00 and lifted new accounts 33%.'},
+      {need:'Evolve the design system',does:'Turn the brand into a system every pod ships faster with, and fewer defects.',proof:'At TradeStation, design system adoption grew 35% with 7% fewer defects. At Ocrolus, prototyping got 75% faster.'},
+      {need:'Bring AI into design workflows',does:'Use AI to move from idea to tested prototype faster, without losing craft.',proof:'I lead the AI Ambassador Program at AEG Presents, where my team uses agents to build prototypes and developer-ready handoffs.'}
+    ]
+  }
 };
 const STATS=[
   {n:'+$15M',t:'revenue across four festivals from The Stage, the AEG Presents forecasting platform I led'},
@@ -200,6 +226,8 @@ const deco=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria
 $('cases').innerHTML=ROLE.order.map(k=>{const c=CASES[k];return `<article class="case"><div class="art">${deco}<div class="big">${c.art}<small>${c.artsub}</small></div></div><div class="copy"><div class="meta"><b>${c.co}</b> · ${c.role}</div><h3>${c.title}</h3><p>${c.hook}</p><div class="row"><button class="btn solid" data-k="${k}">Skim it</button></div></div></article>`}).join('');
 $('briefs').innerHTML=BRIEFS.map(b=>`<div class="brief"><b>${b[0]}</b><p>${b[1]}</p></div>`).join('');
 $('exp').innerHTML=EXP.map(e=>`<li><strong>${e[0]}</strong><span>${e[2]}</span><em>${e[1]}</em></li>`).join('');
+$('canTitle').textContent=ROLE.canDo.title;$('canSub').textContent=ROLE.canDo.sub;
+$('can').innerHTML=ROLE.canDo.items.map((c,i)=>`<div class="cd"><div class="no">${String(i+1).padStart(2,'0')}</div><h3>${c.need}</h3><p>${c.does}</p><div class="pf"><b>Here's the proof</b><span>${c.proof}</span></div></div>`).join('');
 $('princ').innerHTML=PRINC.map(p=>`<div class="pr"><h3>${p[0]}</h3><p>${p[1]}</p><p class="proof">${p[2]}</p></div>`).join('');
 const dlg=$('dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const c=CASES[b.dataset.k];
